@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mac Notes Analyzer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero">
+        <p class="eyebrow">Local macOS utility</p>
+        <h1>Browse and analyze your notes</h1>
+        <p class="lede">
+          Navigate by account and folder, inspect full note contents, bulk-select
+          notes by folder or date range, then either analyze them locally on this
+          Mac or send only the selected notes to OpenAI.
+        </p>
+        <div class="hero-actions">
+          <button id="refreshButton" type="button">Refresh notes</button>
+          <span id="statusBadge" class="badge">Idle</span>
+        </div>
+      </section>
+
+      <section class="panel controls-panel">
+        <div class="controls-grid">
+          <label class="control-field">
+            <span>Source</span>
+            <select id="sourceSelect" class="select-field">
+              <option value="apple-notes">Apple Notes (local DB)</option>
+              <option value="folder">Local folder</option>
+            </select>
+          </label>
+          <label class="control-field">
+            <span>From date</span>
+            <input id="fromDateInput" class="input-field" type="date" />
+          </label>
+          <label class="control-field">
+            <span>To date</span>
+            <input id="toDateInput" class="input-field" type="date" />
+          </label>
+          <label class="control-field control-field-search">
+            <span>Search</span>
+            <input
+              id="searchInput"
+              class="input-field"
+              type="search"
+              placeholder="Find by title or note content"
+            />
+          </label>
+        </div>
+        <div class="bulk-actions">
+          <button id="selectVisibleButton" type="button">Select visible</button>
+          <button id="clearVisibleButton" type="button">Clear visible</button>
+          <button id="selectFolderButton" type="button">Select current folder</button>
+          <button id="clearSelectionButton" type="button">Clear all</button>
+          <span id="selectionSummary" class="badge">0 selected</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel sidebar">
+          <div class="panel-header">
+            <h2>Folders</h2>
+            <p>Jump through accounts and note folders.</p>
+          </div>
+          <div id="folderTree" class="folder-tree"></div>
+        </aside>
+
+        <section class="panel notes-column">
+          <div class="panel-header">
+            <div>
+              <h2>Notes</h2>
+              <p id="notesCountText">No notes loaded.</p>
+            </div>
+          </div>
+          <div id="notesList" class="notes-list"></div>
+        </section>
+
+        <aside class="panel viewer">
+          <div class="panel-header">
+            <div>
+              <h2>Viewer</h2>
+              <p>Read the selected note in full.</p>
+            </div>
+          </div>
+          <article id="noteViewer" class="note-viewer">
+            <p class="empty-state">Select a note to see its full contents.</p>
+          </article>
+        </aside>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Analysis request</h2>
+          <p>Choose whether analysis stays on this Mac or is sent to OpenAI.</p>
+        </div>
+        <label class="control-field" for="analysisProviderSelect">
+          <span>Analysis provider</span>
+          <select id="analysisProviderSelect" class="select-field">
+            <option value="local-agent">Local agent (stay on this Mac)</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </label>
+        <label class="control-field" for="questionInput">
+          <span>Question for analysis</span>
+          <textarea
+            id="questionInput"
+            rows="5"
+            placeholder="Example: summarize recurring project risks and extract deadlines from the selected notes."
+          ></textarea>
+        </label>
+        <button id="analyzeButton" type="button">Analyze selected notes</button>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Result</h2>
+          <p>Structured output from the selected analysis provider.</p>
+        </div>
+        <div id="resultBox" class="analysis-result">No analysis yet.</div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
